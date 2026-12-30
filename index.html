@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseLens — Award-Grade Media Attention Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cinematic Boot Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <span class="preloader-ring"></span>
+        <strong>PULSELENS</strong>
+      </div>
+      <div class="preloader-status">INITIALIZING GLOBAL ATTENTION TELEMETRY</div>
+      <div class="preloader-track">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+      <div class="preloader-pct mono" id="preloaderPct">0%</div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Interactive Cursor Spotlight Aura (Desktop) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Interactive Neural Constellation Canvas -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Film Grain & Ambient Aurora Glows -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Sticky Website Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-icon">
+          <i data-lucide="radio"></i>
+        </span>
+        <span class="brand-text">
+          <strong>PulseLens</strong>
+          <small>Attention Intelligence</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#analytics" class="nav-link">Live Analytics</a>
+        <a href="#forecast" class="nav-link">Forecast Lab</a>
+        <a href="#explorer" class="nav-link">Signal Explorer</a>
+        <a href="#methodology" class="nav-link">Methodology</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Aura Switcher -->
+        <div class="theme-switcher" id="themeSwitcher" title="Switch Visual Aura">
+          <button type="button" class="theme-dot active" data-set-theme="indigo" aria-label="Cyber Indigo theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="emerald" aria-label="Aurora Emerald theme"></button>
+          <button type="button" class="theme-dot" data-set-theme="crimson" aria-label="Solar Crimson theme"></button>
+        </div>
+
+        <a href="#analytics" class="btn btn-primary btn-sm magnetic">
+          <span>Live Telemetry</span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+
+        <button type="button" class="icon-btn mobile-toggle" id="mobileMenuBtn" aria-label="Open menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide Navigation -->
+  <div class="mobile-drawer" id="mobileMenu">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-header">
+        <strong>PulseLens</strong>
+        <button type="button" class="icon-btn" id="closeMobileMenu" aria-label="Close menu">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="mobile-drawer-links">
+        <a href="#overview" class="mobile-link">Overview</a>
+        <a href="#analytics" class="mobile-link">Live Analytics</a>
+        <a href="#forecast" class="mobile-link">Forecast Lab</a>
+        <a href="#explorer" class="mobile-link">Signal Explorer</a>
+        <a href="#methodology" class="mobile-link">Methodology</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge hero-stagger">
+            <span class="pulse-dot"></span>
+            <span>Real-Time Multi-Platform Media Intelligence</span>
+          </div>
+
+          <h1 class="hero-stagger">
+            Decode how global <span class="gradient-text">media attention</span> accelerates.
+          </h1>
+
+          <p class="hero-subtitle hero-stagger">
+            PulseLens transforms fragmented streams across YouTube, X, Instagram, News Media, and
+            Reddit into real-time velocity indices, Z-score viral anomaly alerts, and interactive
+            predictive simulations.
+          </p>
+
+          <div class="hero-cta hero-stagger">
+            <a href="#analytics" class="btn btn-primary magnetic">
+              <i data-lucide="bar-chart-3"></i>
+              <span>Launch Live Analytics</span>
+            </a>
+            <a href="#forecast" class="btn btn-glass magnetic">
+              <i data-lucide="sliders-horizontal"></i>
+              <span>Open Forecast Lab</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics hero-stagger" id="overview">
+            <div class="mini-stat">
+              <span class="mini-stat-value" id="heroMentions">0</span>
+              <span class="mini-stat-label">Tracked Signals</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-value" id="heroVelocity">0.0</span>
+              <span class="mini-stat-label">Velocity Index</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-value" id="heroSentiment">+0</span>
+              <span class="mini-stat-label">Net Sentiment</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Hero Telemetry Showcase -->
+        <div class="hero-visual hero-stagger">
+          <div class="tilt-wrap" id="heroCard3d">
+            <div class="glass-card spotlight-card hero-card">
+              <div class="card-shine"></div>
+
+              <div class="hero-card-top">
+                <div>
+                  <span class="eyebrow">Live Oscilloscope Feed</span>
+                  <h3>Cross-Channel Signal Pulse</h3>
+                </div>
+                <span class="status-chip">
+                  <span class="pulse-dot"></span>
+                  <span class="mono" id="heroLiveRate">1,420/min</span>
+                </span>
+              </div>
+
+              <!-- Live 60FPS Waveform Canvas -->
+              <div class="wave-stage">
+                <canvas id="heroWaveCanvas"></canvas>
+                <div class="wave-caption">
+                  <span>SYNC: 5 CHANNELS</span>
+                  <span class="mono">60 FPS TELEMETRY</span>
+                </div>
+              </div>
+
+              <div class="channel-bars">
+                <div class="channel-bar-item">
+                  <div class="channel-bar-head">
+                    <span><i class="dot" style="background:#38bdf8"></i> X (Twitter)</span>
+                    <strong class="mono">94 / 100</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:94%;background:linear-gradient(90deg,#0284c7,#38bdf8)"></div></div>
+                </div>
+                <div class="channel-bar-item">
+                  <div class="channel-bar-head">
+                    <span><i class="dot" style="background:#f43f5e"></i> YouTube</span>
+                    <strong class="mono">88 / 100</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:88%;background:linear-gradient(90deg,#e11d48,#fb7185)"></div></div>
+                </div>
+                <div class="channel-bar-item">
+                  <div class="channel-bar-head">
+                    <span><i class="dot" style="background:#e879f9"></i> Instagram</span>
+                    <strong class="mono">82 / 100</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:82%;background:linear-gradient(90deg,#c026d3,#f0abfc)"></div></div>
+                </div>
+                <div class="channel-bar-item">
+                  <div class="channel-bar-head">
+                    <span><i class="dot" style="background:#f59e0b"></i> Reddit</span>
+                    <strong class="mono">77 / 100</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:77%;background:linear-gradient(90deg,#d97706,#fbbf24)"></div></div>
+                </div>
+              </div>
+
+              <div class="hero-card-footer">
+                <div class="hero-chip"><i data-lucide="zap"></i> Z-Score Engine</div>
+                <div class="hero-chip"><i data-lucide="shield-check"></i> 95% Forecast CI</div>
+                <div class="hero-chip"><i data-lucide="download"></i> CSV Ready</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE LIVE SIGNAL MARQUEE -->
+    <section class="ticker-band" aria-label="Live Viral Topics Ticker">
+      <div class="ticker-fade ticker-fade-left"></div>
+      <div class="ticker-fade ticker-fade-right"></div>
+      <div class="ticker-track" id="tickerTrack"></div>
+    </section>
+
+    <!-- GLOBAL CONTROL BAR -->
+    <section class="controls-strip" id="analytics">
+      <div class="container">
+        <div class="glass-card spotlight-card control-bar" data-reveal>
+          <div class="control-bar-title">
+            <span class="eyebrow">Command Center</span>
+            <h2>Live Media Attention Dashboard</h2>
+          </div>
+
+          <div class="control-bar-inputs">
+            <div class="control-group">
+              <label for="topicSelect">Topic Stream</label>
+              <select id="topicSelect" class="select-input">
+                <option value="all">All Tracked Topics</option>
+                <option value="ai-regulation">AI Policy &amp; Safety</option>
+                <option value="ev-surge">EV &amp; Clean Energy</option>
+                <option value="space-tech">Orbital &amp; Space Tech</option>
+                <option value="fintech">Digital Payments &amp; FinTech</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label>Time Window</label>
+              <div class="segmented-control" id="timeframeBtns">
+                <span class="seg-pill" id="timeframePill" aria-hidden="true"></span>
+                <button type="button" class="seg-btn" data-days="7">7D</button>
+                <button type="button" class="seg-btn active" data-days="30">30D</button>
+                <button type="button" class="seg-btn" data-days="90">90D</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-glass magnetic" id="refreshPulseBtn">
+              <i data-lucide="refresh-cw" id="refreshIcon"></i>
+              <span>Live Pulse</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI & CHARTS SECTION -->
+    <section class="section">
+      <div class="container">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <article class="glass-card spotlight-card kpi-card tilt-subtle" data-reveal>
+            <div class="kpi-head">
+              <span class="kpi-label">Total Attention Volume</span>
+              <span class="kpi-icon icon-accent"><i data-lucide="radio"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiMentions">0</div>
+            <div class="kpi-meta">
+              <span class="delta-badge positive" id="kpiMentionsDelta">+0%</span>
+              <span class="muted">vs prior window</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card kpi-card tilt-subtle" data-reveal data-delay="80">
+            <div class="kpi-head">
+              <span class="kpi-label">Attention Velocity Index</span>
+              <span class="kpi-icon icon-fuchsia"><i data-lucide="activity"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiVelocity">0.0</div>
+            <div class="kpi-meta">
+              <span class="delta-badge positive" id="kpiVelocityDelta">+0.0 pts</span>
+              <span class="muted">momentum shift</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card kpi-card tilt-subtle" data-reveal data-delay="160">
+            <div class="kpi-head">
+              <span class="kpi-label">Net Sentiment Score</span>
+              <span class="kpi-icon icon-emerald"><i data-lucide="sparkles"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiSentiment">+0</div>
+            <div class="kpi-meta">
+              <span class="delta-badge positive" id="kpiSentimentDelta">+0.0 pts</span>
+              <span class="muted">scale -100 to +100</span>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card kpi-card tilt-subtle" data-reveal data-delay="240">
+            <div class="kpi-head">
+              <span class="kpi-label">Viral Spikes Detected</span>
+              <span class="kpi-icon icon-amber"><i data-lucide="alert-triangle"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiAnomalies">0</div>
+            <div class="kpi-meta">
+              <span class="delta-badge amber" id="kpiLeader">X leads</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Primary Charts Grid -->
+        <div class="bento-grid">
+          <div class="glass-card spotlight-card panel panel-span-8" data-reveal>
+            <div class="panel-header">
+              <div>
+                <h3>Multi-Platform Attention Stream</h3>
+                <p class="panel-sub">Click channel pills to smoothly isolate individual platform curves</p>
+              </div>
+              <div class="platform-pills" id="platformToggles"></div>
+            </div>
+            <div class="chart-box chart-box-lg">
+              <canvas id="trendChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card spotlight-card panel panel-span-4" data-reveal data-delay="100">
+            <div class="panel-header">
+              <div>
+                <h3>Share of Voice</h3>
+                <p class="panel-sub">Channel distribution across selected window</p>
+              </div>
+            </div>
+            <div class="chart-box chart-box-sm donut-wrap">
+              <canvas id="shareChart"></canvas>
+              <div class="donut-center">
+                <span>TOTAL</span>
+                <strong class="mono" id="shareCenterTotal">0</strong>
+              </div>
+            </div>
+            <div class="share-legend" id="shareLegend"></div>
+          </div>
+        </div>
+
+        <!-- Secondary Charts + Anomaly Feed -->
+        <div class="bento-grid">
+          <div class="glass-card spotlight-card panel panel-span-7" data-reveal>
+            <div class="panel-header">
+              <div>
+                <h3>Channel Sentiment Polarity</h3>
+                <p class="panel-sub">Normalized audience reception score per platform</p>
+              </div>
+            </div>
+            <div class="chart-box chart-box-md">
+              <canvas id="sentimentChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card spotlight-card panel panel-span-5" data-reveal data-delay="100">
+            <div class="panel-header">
+              <div>
+                <h3>Z-Score Spike Detector</h3>
+                <p class="panel-sub">Automated statistical surges (Z &ge; 1.45)</p>
+              </div>
+              <span class="tag-rose">Live Monitor</span>
+            </div>
+            <div class="anomaly-feed" id="anomalyFeed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORECAST LAB SECTION -->
+    <section class="section section-alt" id="forecast">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Predictive Modeling Studio</span>
+          <h2>What-If Attention Forecast Lab</h2>
+          <p>
+            Simulate upcoming media trajectories with damped trend regression, viral shock decay,
+            campaign boost multipliers, and multi-dimensional channel profiling.
+          </p>
+        </div>
+
+        <div class="glass-card spotlight-card simulator-card" data-reveal>
+          <div class="simulator-top">
+            <div class="sim-title">
+              <i data-lucide="sliders-horizontal"></i>
+              <strong>Scenario Parameters</strong>
+            </div>
+            <div class="preset-group" id="presetBtns">
+              <button type="button" class="preset-btn active" data-horizon="14" data-viral="1.10" data-boost="15">Baseline Trend</button>
+              <button type="button" class="preset-btn" data-horizon="21" data-viral="1.75" data-boost="45">Viral Breakout</button>
+              <button type="button" class="preset-btn" data-horizon="14" data-viral="0.72" data-boost="0">PR Cooldown</button>
+            </div>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="slider-card">
+              <div class="slider-head">
+                <label for="horizonSlider">Forecast Horizon</label>
+                <span class="mono text-sky" id="horizonValue">14 Days</span>
+              </div>
+              <input type="range" id="horizonSlider" min="7" max="30" step="1" value="14" />
+              <div class="slider-scale"><span>7 Days</span><span>30 Days</span></div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-head">
+                <label for="viralSlider">Viral Shock Multiplier</label>
+                <span class="mono text-fuchsia" id="viralValue">1.10x</span>
+              </div>
+              <input type="range" id="viralSlider" min="0.6" max="2.0" step="0.05" value="1.10" />
+              <div class="slider-scale"><span>0.60x Dip</span><span>2.00x Viral</span></div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-head">
+                <label for="boostSlider">Media Amplification Boost</label>
+                <span class="mono text-emerald" id="boostValue">+15%</span>
+              </div>
+              <input type="range" id="boostSlider" min="0" max="100" step="5" value="15" />
+              <div class="slider-scale"><span>0% Organic</span><span>+100% Push</span></div>
+            </div>
+          </div>
+
+          <div class="forecast-summary-grid">
+            <div class="summary-tile">
+              <span class="summary-label">Projected Window Volume</span>
+              <strong class="summary-value" id="fcProjectedTotal">0</strong>
+              <span class="summary-sub" id="fcGrowthText">+0% vs recent daily mean</span>
+            </div>
+            <div class="summary-tile">
+              <span class="summary-label">Predicted Peak Date</span>
+              <strong class="summary-value" id="fcPeakDate">—</strong>
+              <span class="summary-sub" id="fcPeakVolume">Peak reach: 0</span>
+            </div>
+            <div class="summary-tile">
+              <span class="summary-label">Model Confidence</span>
+              <strong class="summary-value" id="fcConfidence">0%</strong>
+              <span class="summary-sub">95% confidence envelope</span>
+            </div>
+          </div>
+
+          <div class="bento-grid forecast-charts-grid">
+            <div class="panel-inner panel-span-8">
+              <h4 class="subchart-title">Projected Trajectory &amp; 95% Confidence Band</h4>
+              <div class="chart-box chart-box-lg">
+                <canvas id="forecastChart"></canvas>
+              </div>
+            </div>
+            <div class="panel-inner panel-span-4">
+              <h4 class="subchart-title">Cross-Channel Strength Matrix</h4>
+              <div class="chart-box chart-box-lg">
+                <canvas id="radarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="insight-banner">
+            <i data-lucide="sparkles"></i>
+            <p id="fcInsightText">Adjust sliders above to synthesize strategic release timing recommendations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNAL EXPLORER SECTION -->
+    <section class="section" id="explorer">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Granular Inspection</span>
+          <h2>Media Signal Explorer</h2>
+          <p>
+            Search, filter, sort, and inspect live cross-platform headlines. Click any signal to
+            open its full intelligence dossier or export your filtered dataset to CSV.
+          </p>
+        </div>
+
+        <div class="glass-card spotlight-card explorer-controls" data-reveal>
+          <div class="explorer-top">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search headlines, sources, or hashtags..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="explorer-right">
+              <select id="sentimentFilter" class="select-input">
+                <option value="All">All Sentiments</option>
+                <option value="Positive">Positive</option>
+                <option value="Neutral">Neutral</option>
+                <option value="Negative">Negative</option>
+              </select>
+
+              <select id="sortSelect" class="select-input">
+                <option value="reach">Sort: Highest Reach</option>
+                <option value="engagement">Sort: Engagement %</option>
+                <option value="sentiment">Sort: Sentiment Score</option>
+              </select>
+
+              <button type="button" class="btn btn-primary btn-sm magnetic" id="exportCsvBtn">
+                <i data-lucide="download"></i>
+                <span>Export CSV (<span id="storyCountBadge">0</span>)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="explorer-pills" id="explorerPlatformPills"></div>
+        </div>
+
+        <div class="glass-card table-card" data-reveal>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Media Signal / Headline</th>
+                  <th>Platform</th>
+                  <th>Est. Reach</th>
+                  <th>Eng. Rate</th>
+                  <th>Sentiment</th>
+                  <th>Virality Tier</th>
+                </tr>
+              </thead>
+              <tbody id="storiesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY SECTION -->
+    <section class="section section-alt" id="methodology">
+      <div class="container methodology-wrap">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">Transparent Analytics</span>
+          <h2>How PulseLens Quantifies Attention</h2>
+          <p>
+            Every chart, anomaly alert, and prediction on this website is driven by verifiable
+            statistical primitives. Click any module to expand its model formula.
+          </p>
+        </div>
+
+        <div class="accordion" id="accordionContainer" data-reveal>
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger">
+              <div class="accordion-title">
+                <span class="acc-icon"><i data-lucide="activity"></i></span>
+                <div>
+                  <strong>Attention Velocity Index (AVI)</strong>
+                  <small>Real-time cross-channel acceleration score (0–100)</small>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="acc-chevron"></i>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p>
+                  AVI normalizes daily aggregated mentions across all five platforms against topic
+                  baselines and blends momentum variance into a clean 0–100 scale. Readings above
+                  75 indicate breakout cross-channel spillover.
+                </p>
+                <div class="formula-box">AVI = min(100, (DailyTotal / BaselineVolume) × 58 + MomentumFactor)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger">
+              <div class="accordion-title">
+                <span class="acc-icon"><i data-lucide="compass"></i></span>
+                <div>
+                  <strong>Z-Score Viral Anomaly Detection</strong>
+                  <small>Rolling statistical spike identification</small>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="acc-chevron"></i>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p>
+                  Rather than relying on static mention cutoffs, the detector computes the rolling
+                  mean and standard deviation for every timeframe. Days exceeding Z &ge; 1.45 are
+                  surfaced automatically, with Z &gt; 2.0 tagged as Critical Surges.
+                </p>
+                <div class="formula-box">Z = (DailyVolume − WindowMean) / WindowStdDev</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger">
+              <div class="accordion-title">
+                <span class="acc-icon"><i data-lucide="layers"></i></span>
+                <div>
+                  <strong>Damped Regression &amp; 95% Confidence Forecast</strong>
+                  <small>Interactive what-if simulation engine</small>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="acc-chevron"></i>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p>
+                  Ordinary least-squares slope estimation is damped to prevent unrealistic linear
+                  runaways, then combined with weekly harmonic seasonality, exponential shock decay,
+                  and widening 95% upper/lower uncertainty envelopes.
+                </p>
+                <div class="formula-box">Y(t) = (Y₀ + dampedSlope × t) × Wave(t) × ShockDecay(t) × Boost</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger">
+              <div class="accordion-title">
+                <span class="acc-icon"><i data-lucide="database"></i></span>
+                <div>
+                  <strong>API-Ready Modular Architecture</strong>
+                  <small>Zero-build HTML5, CSS3 &amp; ES6 JavaScript</small>
+                </div>
+              </div>
+              <i data-lucide="chevron-right" class="acc-chevron"></i>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <p>
+                  All telemetry generation is isolated inside <code>generateMediaDataset()</code> in
+                  <code>script.js</code>. Swap it for any live REST or WebSocket backend later
+                  without rewriting a single chart, spotlight effect, or animation.
+                </p>
+                <div class="formula-box">script.js Engine → 5 Chart.js Visualizations + Canvas Motion → CSV Export</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-icon"><i data-lucide="radio"></i></span>
+        <span class="brand-text">
+          <strong>PulseLens</strong>
+          <small>Media Attention Analytics Website</small>
+        </span>
+      </div>
+      <p class="footer-note">Crafted with HTML5 Canvas, CSS3 Spotlight Motion, Vanilla JS &amp; Chart.js</p>
+      <a href="#hero" class="back-to-top magnetic">
+        Back to top <i data-lucide="arrow-up"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- STORY DETAIL MODAL -->
+  <div class="modal-overlay" id="storyModal" aria-hidden="true">
+    <div class="glass-card modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-meta">
+          <span class="dot" id="modalPlatformDot"></span>
+          <span id="modalMeta">Platform • Source</span>
+        </div>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <h3 id="modalTitle">Story Title</h3>
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-stats">
+        <div class="modal-stat-box">
+          <span>Est. Reach</span>
+          <strong class="mono" id="modalReach">0</strong>
+        </div>
+        <div class="modal-stat-box">
+          <span>Engagement</span>
+          <strong class="mono text-sky" id="modalEngagement">0%</strong>
+        </div>
+        <div class="modal-stat-box">
+          <span>Sentiment</span>
+          <strong class="mono text-emerald" id="modalSentiment">0</strong>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="keyword-list" id="modalKeywords"></div>
+        <span class="modal-time" id="modalTime"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Libraries & Main Script -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
